@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Health Tips – MediCare{% endblock %}
+{% block content %}
+<div class="container pt-3"><button class="btn btn-outline-secondary go-back"><i class="fas fa-arrow-left"></i> Back</button></div>
+<div class="container py-4">
+  <h3 class="mb-4 text-primary"><i class="fas fa-heartbeat me-2"></i>Health Tips</h3>
+  <div class="row g-4">
+    {% for tip in tips %}
+    <div class="col-md-6">
+      <div class="card p-4">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <h5>{{ tip.title }}</h5>
+          <span class="badge bg-success ms-2">{{ tip.category|default:"General" }}</span>
+        </div>
+        <p class="text-muted">{{ tip.content }}</p>
+        <small class="text-muted"><i class="fas fa-clock me-1"></i>{{ tip.posted_at|date:"M d, Y" }}</small>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5 text-muted">
+      <i class="fas fa-heartbeat fa-3x mb-3"></i>
+      <h5>No health tips available yet.</h5>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

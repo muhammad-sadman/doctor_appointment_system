@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard – MediCare{% endblock %}
+{% block content %}
+<div class="container pt-3"><button class="btn btn-outline-secondary go-back"><i class="fas fa-arrow-left"></i> Back</button></div>
+<div class="container py-4">
+  <h2 class="mb-4"><i class="fas fa-user-md me-2 text-primary"></i>Welcome, Dr. {{ user.get_full_name|default:user.username }}!</h2>
+  <div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="card stat-card p-3"><small class="text-muted">Total Appointments</small><h3 class="text-primary">{{ appointments|length }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3" style="border-left:4px solid #ffc107"><small class="text-muted">Pending</small><h3 class="text-warning">{{ pending_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3" style="border-left:4px solid #198754"><small class="text-muted">Accepted</small><h3 class="text-success">{{ accepted_count }}</h3></div></div>
+    <div class="col-md-3"><div class="card p-3" style="border-left:4px solid #0dcaf0"><small class="text-muted">Completed</small><h3 class="text-info">{{ completed_count }}</h3></div></div>
+  </div>
+
+  <div class="d-flex gap-2 mb-4">
+    <a href="{% url 'add_availability' %}" class="btn btn-primary"><i class="fas fa-plus me-1"></i>Add Time Slots</a>
+    <a href="{% url 'manage_appointments' %}" class="btn btn-outline-primary"><i class="fas fa-calendar-alt me-1"></i>Manage Appointments</a>
+    <a href="{% url 'update_doctor_profile' %}" class="btn btn-outline-secondary"><i class="fas fa-edit me-1"></i>Update Profile</a>
+  </div>
+
+  <div class="card">
+    <div class="card-header bg-white"><h5 class="mb-0">Recent Appointments</h5></div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>Queue</th><th>Patient</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments|slice:":10" %}
+          <tr>
+            <td><span class="badge bg-primary">#{{ appt.queue_number }}</span></td>
+            <td>{{ appt.patient.get_full_name|default:appt.patient.username }}</td>
+            <td>{{ appt.slot.date }}</td>
+            <td>{{ appt.slot.start_time }}</td>
+            <td><span class="badge badge-status-{{ appt.status|lower }} px-2 py-1">{{ appt.status }}</span></td>
+            <td><a href="{% url 'view_patient' appt.id %}" class="btn btn-sm btn-outline-info">View</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="6" class="text-center py-4 text-muted">No appointments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

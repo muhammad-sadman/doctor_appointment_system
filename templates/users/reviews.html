@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="mb-4">Ratings & Reviews</h2>
+
+    <!-- REVIEW LIST -->
+    <h4>All Reviews</h4>
+
+    {% for review in reviews %}
+
+        <div class="card p-3 mb-3">
+
+            <h6>
+                {{ review.patient.username }}
+                <small class="text-muted">
+                    → Dr. {{ review.doctor.user.username }}
+                </small>
+            </h6>
+
+            <p>{{ review.comment }}</p>
+
+            <div class="text-warning">
+                {% for i in "12345" %}
+                    {% if forloop.counter <= review.rating %}
+                        ★
+                    {% else %}
+                        ☆
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+        </div>
+
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

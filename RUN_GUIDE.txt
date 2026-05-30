@@ -1,0 +1,17 @@
+HOW TO RUN THE PROJECT
+
+1. Open terminal in project folder
+2. Create virtual environment:
+   python -m venv venv
+3. Activate venv:
+   Windows: venv\Scripts\activate
+4. Install Django:
+   pip install django
+5. Run migrations:
+   python manage.py migrate
+6. Create admin:
+   python manage.py createsuperuser
+7. Start server:
+   python manage.py runserver
+8. Open browser:
+   http://127.0.0.1:8000

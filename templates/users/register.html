@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+
+{% block title %}Patient Registration | MediCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Full-Screen Deep Bluish Canvas Wrapper */
+    .auth-bg-container {
+        background: linear-gradient(135deg, #0A1128 0%, #101F42 50%, #162A56 100%);
+        min-height: calc(100vh - 116px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+    }
+    
+    /* Clean Floating White Registration Card matching your layout dimensions */
+    .auth-card {
+        background: #FFFFFF;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+        padding: 40px;
+        max-width: 580px;
+        width: 100%;
+        animation: fadeInUp 0.4s ease-out;
+    }
+
+    /* Form Header with Mockup Icon & Typography Styling */
+    .auth-header-block {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .auth-header-block h2 {
+        color: #2563EB; /* Vibrant blue matching your mockup header */
+        font-weight: 600;
+        font-size: 2.1rem;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0;
+    }
+
+    /* Core Form Input Containers */
+    .form-container-alignment {
+        text-align: left;
+    }
+
+    .form-group-custom {
+        margin-bottom: 18px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group-custom label {
+        font-weight: 400;
+        font-size: 0.98rem;
+        color: #1E293B;
+        margin-bottom: 8px;
+    }
+
+    /* Replicating the exact light-bordered clean inputs from your mockup */
+    .form-container-alignment .form-control-custom {
+        width: 100%;
+        padding: 11px 16px;
+        font-size: 1rem;
+        background-color: #FFFFFF;
+        border: 1px solid #D1D5DB;
+        border-radius: 8px;
+        color: #0F172A;
+        transition: all 0.2s ease;
+    }
+
+    /* Input Focus Highlight Ring matching your second screenshot */
+    .form-container-alignment .form-control-custom:focus {
+        border-color: #2563EB;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        outline: none;
+    }
+
+    /* Highlight class for active field data entry (like your 'doctor' value highlight) */
+    .form-container-alignment .form-control-custom.has-value,
+    .form-container-alignment .form-control-custom:focus {
+        background-color: #EFF6FF; /* Soft light blue background fill tint */
+    }
+
+    .text-danger-star {
+        color: #EF4444;
+        margin-left: 2px;
+    }
+
+    /* Error Text Display */
+    .field-error-msg {
+        color: #DC2626;
+        font-size: 0.85rem;
+        margin-top: 5px;
+        font-weight: 500;
+    }
+
+    .global-error-box {
+        background-color: #FEF2F2;
+        border: 1px solid #FCA5A5;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 20px;
+        color: #991B1B;
+        font-size: 0.9rem;
+    }
+
+    /* Vibrant Blue Action Button matching your exact mockup look */
+    .btn-submit-vibrant {
+        background-color: #1A6CFF;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 24px;
+        font-weight: 500;
+        font-size: 1.1rem;
+        width: 100%;
+        margin-top: 15px;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-submit-vibrant:hover {
+        background-color: #0056ED;
+        color: #FFFFFF;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-bg-container">
+    <div class="auth-card">
+        
+        <div class="auth-header-block">
+            <h2>
+                <i class="fas fa-user-plus"></i> Create Account
+            </h2>
+        </div>
+
+        <div class="d-flex justify-content-start mb-4">
+            <button class="btn btn-light btn-sm border rounded px-3 go-back">
+                <i class="fas fa-arrow-left me-2 small"></i>Back
+            </button>
+        </div>
+
+        {% if form.errors and not form.non_field_errors %}
+            <div class="global-error-box">
+                <i class="fas fa-exclamation-circle me-2"></i>Please correct the highlighted errors below.
+            </div>
+        {% endif %}
+        {% if form.non_field_errors %}
+            <div class="global-error-box">
+                {% for error in form.non_field_errors %}
+                    <i class="fas fa-exclamation-circle me-2"></i>{{ error }}
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="POST" novalidate class="form-container-alignment">
+            {% csrf_token %}
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <div class="form-group-custom">
+                        <label for="id_first_name">First Name</label>
+                        <input type="text" name="first_name" id="id_first_name" class="form-control-custom" value="{{ form.first_name.value|default:'' }}">
+                        {% if form.first_name.errors %}
+                            <div class="field-error-msg">{{ form.first_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group-custom">
+                        <label for="id_last_name">Last Name</label>
+                        <input type="text" name="last_name" id="id_last_name" class="form-control-custom" value="{{ form.last_name.value|default:'' }}">
+                        {% if form.last_name.errors %}
+                            <div class="field-error-msg">{{ form.last_name.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group-custom">
+                <label for="id_username">Username<span class="text-danger-star">*</span></label>
+                <input type="text" name="username" id="id_username" class="form-control-custom {% if form.username.value %}has-value{% endif %}" value="{{ form.username.value|default:'' }}" required>
+                {% if form.username.errors %}
+                    <div class="field-error-msg"><i class="fas fa-info-circle me-1"></i> {{ form.username.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+                <label for="id_email">Email</label>
+                <input type="email" name="email" id="id_email" class="form-control-custom" value="{{ form.email.value|default:'' }}">
+                {% if form.email.errors %}
+                    <div class="field-error-msg">{{ form.email.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+                <label for="id_phone">Phone</label>
+                <input type="text" name="phone" id="id_phone" class="form-control-custom" value="{{ form.phone.value|default:'' }}">
+                {% if form.phone.errors %}
+                    <div class="field-error-msg">{{ form.phone.errors.0 }}</div>
+                {% endif %}
+            </div>
+
+            <div class="form-group-custom">
+                <label for="id_password">Password<span class="text-danger-star">*</span></label>
+                <input type="password" name="password" id="id_password" class="form-control-custom {% if form.password.value %}has-value{% endif %}" required>
+                {% if form.password.errors %}
+                    <div class="field-error-msg">{{ form.password.errors.0 }}</div>
+                {% endif %}
+            </div>
+            
+            <button type="submit" class="btn btn-submit-vibrant">
+                Register
+            </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top border-light">
+            <p class="text-muted small mb-0">
+                Already have an account? 
+                <a href="{% url 'login' %}" class="fw-600 text-decoration-none ms-1" style="color: #1A6CFF;">Login here</a>
+            </p>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

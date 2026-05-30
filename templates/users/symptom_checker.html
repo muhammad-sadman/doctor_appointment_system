@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% block title %}Symptom Checker – MediCare{% endblock %}
+
+{% block content %}
+
+<div class="container pt-3">
+  <button class="btn btn-outline-secondary go-back">
+    <i class="fas fa-arrow-left"></i> Back
+  </button>
+</div>
+
+<div class="container py-4">
+
+  <h3 class="mb-2 text-primary">
+    <i class="fas fa-notes-medical me-2"></i>Symptom Checker
+  </h3>
+
+  <p class="text-muted mb-4">
+    Enter your symptoms (comma-separated) and we'll suggest the right doctors for you.
+  </p>
+
+  <!-- SEARCH FORM -->
+  <div class="card p-4 mb-4">
+    <form method="post">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-bold">Your Symptoms</label>
+        <input type="text" name="symptoms"
+               class="form-control form-control-lg"
+               placeholder="e.g. fever, headache, cough"
+               value="{{ symptoms_input }}" required>
+
+        <div class="form-text">
+          Separate multiple symptoms with commas.
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-warning btn-lg">
+        <i class="fas fa-search me-1"></i>Find Doctors
+      </button>
+    </form>
+  </div>
+
+  <!-- RESULTS -->
+  {% if symptoms_input %}
+
+    <h5 class="mb-3">
+      Suggested Doctors for:
+      <em class="text-primary">{{ symptoms_input }}</em>
+    </h5>
+
+    {% if suggested_doctors %}
+
+      <div class="row g-3">
+
+        {% for doc in suggested_doctors %}
+
+        <div class="col-md-4">
+
+          <div class="card p-3 shadow-sm border-0 h-100">
+
+            <!-- Doctor Header -->
+            <div class="d-flex align-items-center mb-3">
+
+              {% if doc.profile_pic %}
+                <img src="{{ doc.profile_pic.url }}"
+                     class="rounded-circle me-3"
+                     width="60"
+                     height="60"
+                     style="object-fit: cover;">
+              {% else %}
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                     style="width:60px;height:60px;font-size:1.5rem;">
+                  <i class="fas fa-user-md"></i>
+                </div>
+              {% endif %}
+
+              <div>
+                <h6 class="mb-0">
+                  Dr. {{ doc.user.get_full_name|default:doc.user.username }}
+                </h6>
+
+                <small class="text-muted">
+                  {{ doc.speciality }}
+                </small>
+              </div>
+
+            </div>
+
+            <!-- Info -->
+            <p class="text-muted small mb-2">
+              <strong>Treats:</strong> {{ doc.treated_symptoms }}
+            </p>
+
+            <p class="text-muted small mb-3">
+              <strong>Experience:</strong> {{ doc.experience_years }} years
+            </p>
+
+            <p class="text-success fw-bold mb-3">
+              Fee: ৳{{ doc.fee }}
+            </p>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+
+              <a href="{% url 'doctor_profile' doc.id %}"
+                 class="btn btn-sm btn-outline-primary w-50">
+                Profile
+              </a>
+
+              <a href="{% url 'view_slots' doc.id %}"
+                 class="btn btn-sm btn-success w-50">
+                Book
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        {% endfor %}
+
+      </div>
+
+    {% else %}
+
+      <div class="alert alert-info">
+        No matching doctors found. Try different symptom keywords or
+        <a href="{% url 'list_doctors' %}">browse all doctors</a>.
+      </div>
+
+    {% endif %}
+
+  {% endif %}
+
+</div>
+
+{% endblock %}

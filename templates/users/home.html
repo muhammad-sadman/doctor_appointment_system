@@ -1,0 +1,254 @@
+{% extends 'base.html' %}
+
+
+{% block title %}MediCare – Home{% endblock %}
+
+
+{% block content %}
+
+
+<div class="bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-7">
+                <h1 class="display-5 fw-bold">
+                    Your HEALTH, Our Priority
+                </h1>
+                <p class="lead">
+                    Book appointments with top doctors online. Fast, easy, and secure.
+                </p>
+                <a href="{% url 'list_doctors' %}" class="btn btn-light btn-lg me-2">
+                    <i class="fas fa-search me-1"></i>
+                    Find a Doctor
+                </a>
+                {% if not user.is_authenticated %}
+                <a href="{% url 'register' %}" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-user-plus me-1"></i>Get Started
+                </a>
+                {% endif %}
+            </div>
+            <div class="col-md-5 text-center d-none d-md-block">
+                <i class="fas fa-hospital-alt" style="font-size:8rem;opacity:.3"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container py-5">
+    <div class="row g-4 text-center justify-content-center">
+
+
+        <div class="col-md-4 col-lg-3">
+            <a href="{% url 'list_doctors' %}" class="text-decoration-none h-100 d-block">
+                <div class="card feature-card p-4 h-100 shadow-sm border-0">
+                    <i class="fas fa-user-md fa-3x text-primary mb-3"></i>
+                    <h5 class="text-dark">
+                        Expert Doctors
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Browse verified, qualified specialists across all fields.
+                    </p>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4 col-lg-3">
+            <a href="{% url 'symptom_checker' %}" class="text-decoration-none h-100 d-block">
+                <div class="card feature-card p-4 h-100 shadow-sm border-0">
+                    <i class="fas fa-notes-medical fa-3x text-warning mb-3"></i>
+                    <h5 class="text-dark">
+                        Symptom Checker
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Describe your symptoms and get matched to the right doctor.
+                    </p>
+                </div>
+            </a>
+        </div>
+
+
+        <div class="col-md-4 col-lg-3">
+            <a href="{% url 'reviews' %}" class="text-decoration-none h-100 d-block">
+                <div class="card feature-card p-4 h-100 shadow-sm border-0">
+                    <i class="fas fa-star fa-3x text-danger mb-3"></i>
+                    <h5 class="text-dark">
+                        Ratings & Reviews
+                    </h5>
+                    <p class="text-muted small mb-0">
+                        Read genuine patient reviews before you choose.
+                    </p>
+                </div>
+            </a>
+        </div>
+
+
+    </div>
+</div>
+
+
+{% if doctors %}
+<div class="container pb-4">
+    <h3 class="mb-4 fw-bold">
+        Featured Doctors
+    </h3>
+    <div class="row g-4">
+        {% for doc in doctors %}
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm border-0 h-100">
+                <div class="d-flex align-items-center mb-2">
+                    {% if doc.profile_pic %}
+                    <img src="{{ doc.profile_pic.url }}"
+                         class="rounded-circle me-3"
+                         width="60"
+                         height="60"
+                         style="object-fit: cover; border:2px solid #0d6efd;">
+                    {% else %}
+                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3"
+                         style="width:60px;height:60px;font-size:1.3rem;">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <h6 class="mb-0">
+                            Dr. {{ doc.user.get_full_name|default:doc.user.username }}
+                        </h6>
+                        <small class="text-muted">
+                            {{ doc.speciality }}
+                        </small>
+                    </div>
+                </div>
+                <p class="text-muted small mb-2">
+                    {{ doc.bio|truncatewords:15 }}
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-success fw-bold">
+                        ৳{{ doc.fee }}
+                    </span>
+                    <a href="{% url 'doctor_profile' doc.id %}" class="btn btn-sm btn-outline-primary">
+                        View Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'list_doctors' %}" class="btn btn-primary">
+            See All Doctors →
+        </a>
+    </div>
+</div>
+{% endif %}
+
+
+{% if tips %}
+<div class="container pb-5">
+    <h3 class="mb-4 fw-bold">
+        Latest Health Tips
+    </h3>
+    <div class="row g-4">
+        {% for tip in tips %}
+        <div class="col-md-4">
+            <div class="card p-3 shadow-sm border-0 h-100">
+                <span class="badge bg-success mb-2">
+                    {{ tip.category|default:"General" }}
+                </span>
+                <h6>
+                    {{ tip.title }}
+                </h6>
+                <p class="text-muted small">
+                    {{ tip.content|truncatewords:25 }}
+                </p>
+                <small class="text-muted">
+                    {{ tip.posted_at|date:"M d, Y" }}
+                </small>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="text-center mt-4">
+        <a href="{% url 'health_tips' %}" class="btn btn-outline-success">
+            All Health Tips →
+        </a>
+    </div>
+</div>
+{% endif %}
+
+
+{% if reviews %}
+<div class="container py-5">
+    <h2 class="text-center mb-4">
+        Latest Patient Reviews
+    </h2>
+    <div class="row g-4">
+        {% for review in reviews %}
+        <div class="col-md-4">
+            <div class="card p-4 h-100 shadow-sm border-0">
+                <div class="d-flex align-items-center mb-3">
+                    {% if review.doctor.profile_pic %}
+                    <img src="{{ review.doctor.profile_pic.url }}"
+                         width="50"
+                         height="50"
+                         class="rounded-circle me-3"
+                         style="object-fit:cover;">
+                    {% endif %}
+                    <div>
+                        <h6 class="mb-0">
+                            {{ review.patient.username }}
+                        </h6>
+                        <small class="text-muted">
+                            Dr. {{ review.doctor.user.get_full_name }}
+                        </small>
+                    </div>
+                </div>
+                <p class="text-muted">
+                    {{ review.comment|truncatewords:20 }}
+                </p>
+                <div class="text-warning">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+
+<style>
+.feature-card {
+    border-radius: 16px;
+    background-color: #ffffff;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.3s ease;
+    will-change: transform, box-shadow;
+}
+
+
+.feature-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 15px 35px rgba(15, 23, 42, 0.12) !important;
+    background-color: #ffffff;
+}
+</style>
+
+
+<script>
+// Optional: Kept safe if any back buttons are dynamically injected later
+if(document.querySelector('.go-back')) {
+    document.querySelector('.go-back').addEventListener('click', function () {
+        window.history.back();
+    });
+}
+</script>
+{% endblock %}
+

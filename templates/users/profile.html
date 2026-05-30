@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile – MediCare{% endblock %}
+
+{% block content %}
+
+<div class="container pt-3">
+    <button class="btn btn-outline-secondary go-back">
+        <i class="fas fa-arrow-left"></i> Back
+    </button>
+</div>
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm border-0 p-4">
+
+                <h3 class="mb-4 text-primary">
+                    <i class="fas fa-user-edit me-2"></i>
+                    Update Profile
+                </h3>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+
+                            <input
+                                type="text"
+                                name="first_name"
+                                class="form-control"
+                                value="{{ user.first_name }}"
+                            >
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+
+                            <input
+                                type="text"
+                                name="last_name"
+                                class="form-control"
+                                value="{{ user.last_name }}"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            value="{{ user.email }}"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Phone</label>
+
+                        <input
+                            type="text"
+                            name="phone"
+                            class="form-control"
+                            value="{{ profile.phone }}"
+                        >
+                    </div>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Blood Group</label>
+
+                            <select name="blood_group" class="form-select">
+
+                                <option value="">-- Select --</option>
+
+                                <option value="A+" {% if profile.blood_group == "A+" %}selected{% endif %}>
+                                    A+
+                                </option>
+
+                                <option value="A-" {% if profile.blood_group == "A-" %}selected{% endif %}>
+                                    A-
+                                </option>
+
+                                <option value="B+" {% if profile.blood_group == "B+" %}selected{% endif %}>
+                                    B+
+                                </option>
+
+                                <option value="B-" {% if profile.blood_group == "B-" %}selected{% endif %}>
+                                    B-
+                                </option>
+
+                                <option value="O+" {% if profile.blood_group == "O+" %}selected{% endif %}>
+                                    O+
+                                </option>
+
+                                <option value="O-" {% if profile.blood_group == "O-" %}selected{% endif %}>
+                                    O-
+                                </option>
+
+                                <option value="AB+" {% if profile.blood_group == "AB+" %}selected{% endif %}>
+                                    AB+
+                                </option>
+
+                                <option value="AB-" {% if profile.blood_group == "AB-" %}selected{% endif %}>
+                                    AB-
+                                </option>
+
+                            </select>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Date of Birth</label>
+
+                            <input
+                                type="date"
+                                name="date_of_birth"
+                                class="form-control"
+                                value="{{ profile.date_of_birth|date:'Y-m-d' }}"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Address</label>
+
+                        <textarea
+                            name="address"
+                            class="form-control"
+                            rows="3"
+                        >{{ profile.address }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'patient_dashboard' %}" class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.querySelector('.go-back').addEventListener('click', function () {
+        window.history.back();
+    });
+</script>
+
+{% endblock %}

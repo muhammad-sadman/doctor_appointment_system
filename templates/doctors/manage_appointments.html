@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Manage Appointments – MediCare{% endblock %}
+{% block content %}
+<div class="container pt-3"><button class="btn btn-outline-secondary go-back"><i class="fas fa-arrow-left"></i> Back</button></div>
+<div class="container py-4">
+  <h3 class="mb-4 text-primary"><i class="fas fa-calendar-alt me-2"></i>Manage Appointments</h3>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead class="table-light">
+          <tr><th>Queue</th><th>Patient</th><th>Date</th><th>Time</th><th>Symptoms</th><th>Status</th><th>Update</th></tr>
+        </thead>
+        <tbody>
+          {% for appt in appointments %}
+          <tr>
+            <td><span class="badge bg-primary">#{{ appt.queue_number }}</span></td>
+            <td>{{ appt.patient.get_full_name|default:appt.patient.username }}</td>
+            <td>{{ appt.slot.date }}</td>
+            <td>{{ appt.slot.start_time }}</td>
+            <td class="text-muted small">{{ appt.symptoms|default:"—"|truncatechars:40 }}</td>
+            <td><span class="badge badge-status-{{ appt.status|lower }} px-2 py-1">{{ appt.status }}</span></td>
+            <td>
+              <form method="post" action="{% url 'doctor_update_appt_status' appt.id %}" class="d-flex gap-1">
+                {% csrf_token %}
+                <select name="status" class="form-select form-select-sm" style="width:auto;">
+                  <option {% if appt.status == 'Pending' %}selected{% endif %}>Pending</option>
+                  <option {% if appt.status == 'Accepted' %}selected{% endif %}>Accepted</option>
+                  <option {% if appt.status == 'Rejected' %}selected{% endif %}>Rejected</option>
+                  <option {% if appt.status == 'Completed' %}selected{% endif %}>Completed</option>
+                </select>
+                <button type="submit" class="btn btn-sm btn-primary">Update</button>
+              </form>
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7" class="text-center py-4 text-muted">No appointments yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

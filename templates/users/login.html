@@ -1,0 +1,178 @@
+{% extends 'base.html' %}
+
+{% block title %}Login – MediCare{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Full-Screen Deep Bluish Canvas Wrapper */
+    .auth-bg-container {
+        background: linear-gradient(135deg, #0A1128 0%, #101F42 50%, #162A56 100%);
+        min-height: calc(100vh - 116px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 60px 20px;
+    }
+    
+    /* Clean Floating White Registration/Login Card */
+    .auth-card {
+        background: #FFFFFF;
+        border: none;
+        border-radius: 24px;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); 
+        padding: 40px;
+        max-width: 500px;
+        width: 100%;
+        animation: fadeInUp 0.4s ease-out;
+    }
+
+    /* Form Header with Vibrant Blue Typography */
+    .auth-header-block {
+        text-align: center;
+        margin-bottom: 28px;
+    }
+
+    .auth-header-block h2 {
+        color: #2563EB;
+        font-weight: 600;
+        font-size: 2.1rem;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0;
+    }
+
+    /* Core Form Input Containers */
+    .form-container-alignment {
+        text-align: left;
+    }
+
+    .form-group-custom {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group-custom label {
+        font-weight: 500;
+        font-size: 0.98rem;
+        color: #1E293B;
+        margin-bottom: 8px;
+    }
+
+    /* Light-bordered clean form inputs */
+    .form-container-alignment .form-control-custom {
+        width: 100%;
+        padding: 11px 16px;
+        font-size: 1rem;
+        background-color: #FFFFFF;
+        border: 1px solid #D1D5DB;
+        border-radius: 8px;
+        color: #0F172A;
+        transition: all 0.2s ease;
+    }
+
+    /* Input Focus Highlight Ring */
+    .form-container-alignment .form-control-custom:focus {
+        border-color: #2563EB;
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+        outline: none;
+        background-color: #EFF6FF;
+    }
+
+    /* Global Validation Error Alert Box */
+    .global-error-box {
+        background-color: #FEF2F2;
+        border: 1px solid #FCA5A5;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 20px;
+        color: #991B1B;
+        font-size: 0.9rem;
+    }
+
+    /* Vibrant Blue Action Button */
+    .btn-submit-vibrant {
+        background-color: #1A6CFF;
+        color: #FFFFFF;
+        border: none;
+        border-radius: 8px;
+        padding: 14px 24px;
+        font-weight: 500;
+        font-size: 1.1rem;
+        width: 100%;
+        margin-top: 10px;
+        transition: background-color 0.2s ease;
+    }
+
+    .btn-submit-vibrant:hover {
+        background-color: #0056ED;
+        color: #FFFFFF;
+    }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="auth-bg-container">
+    <div class="auth-card">
+        
+        <div class="auth-header-block">
+            <h2>
+                <i class="fas fa-sign-in-alt"></i> Login
+            </h2>
+        </div>
+
+        <div class="d-flex justify-content-start mb-4">
+            <button class="btn btn-light btn-sm border rounded px-3 go-back">
+                <i class="fas fa-arrow-left me-2 small"></i>Back
+            </button>
+        </div>
+
+        {% if form.errors or error_message %}
+            <div class="global-error-box">
+                <i class="fas fa-exclamation-circle me-2"></i>Invalid username or password. Please try again.
+            </div>
+        {% endif %}
+
+        <form method="POST" novalidate class="form-container-alignment">
+            {% csrf_token %}
+
+            <div class="form-group-custom">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username" class="form-control-custom" required>
+            </div>
+
+            <div class="form-group-custom">
+                <label for="id_password">Password</label>
+                <input type="password" name="password" id="id_password" class="form-control-custom" required>
+            </div>
+            
+            <button type="submit" class="btn btn-submit-vibrant">
+                Login
+            </button>
+        </form>
+
+        <div class="text-center mt-4 pt-3 border-top border-light">
+            <div class="d-flex justify-content-center align-items-center flex-wrap gap-2 small text-muted">
+                <span>New here? <a href="{% url 'register' %}" class="fw-bold text-decoration-none ms-1" style="color: #1A6CFF;">Create an account</a></span>
+                <span class="text-secondary opacity-50">|</span>
+                <a href="{% url 'password_reset' %}" class="fw-bold text-decoration-none" style="color: #1A6CFF;">Forgot password?</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+document.querySelector('.go-back').addEventListener('click', function () {
+    window.history.back();
+});
+</script>
+{% endblock %}
